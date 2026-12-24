@@ -1,0 +1,22 @@
+# Environment & secrets (never commit)
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime & dependencies
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.tmp/
