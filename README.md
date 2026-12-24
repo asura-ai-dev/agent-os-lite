@@ -14,7 +14,7 @@
 
 ```text
 agent-os-lite/
-├── CLAUDE.md       # エージェント向けの作業ルール・地図
+├── AGENTS.md       # エージェント向けの作業ルール・地図
 ├── memory/         # 自分の好み・判断ログ・ルール（サンプル）
 ├── skills/         # よく使う作業手順（SKILL.md 形式）
 ├── outputs/        # 生成された成果物の置き場

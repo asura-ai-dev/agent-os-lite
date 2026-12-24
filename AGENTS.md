@@ -1,4 +1,4 @@
-# CLAUDE.md（Agent OS Lite 作業ルール）
+# AGENTS.md（Agent OS Lite 作業ルール）
 
 このフォルダは、動画・無料配布用の「簡易版 Agent OS（`agent-os-lite`）」の独立ワークスペースです。
 
