@@ -5,6 +5,15 @@
 *.pem
 credentials*.json
 
+# Local project registry (contains real paths)
+projects.local.json
+
+# Private memory
+memory/*.local.jsonl
+
+# Session history and logs of the local app
+app/.data/
+
 # OS & editor
 .DS_Store
 Thumbs.db

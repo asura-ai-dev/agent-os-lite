@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {
+      "id": "youtube",
+      "name": "YouTube運営",
+      "path": "/path/to/your-youtube-project",
+      "repo": "your-account/your-youtube-project",
+      "keywords": ["YouTube", "動画", "台本", "サムネ"],
+      "description": "動画の企画・台本・概要欄を作る"
+    },
+    {
+      "id": "my-app",
+      "name": "アプリ開発",
+      "path": "/path/to/your-app",
+      "repo": "your-account/your-app",
+      "keywords": ["アプリ", "画面", "バグ", "機能追加"],
+      "description": "アプリの画面と機能を作る"
+    }
+  ]
+}

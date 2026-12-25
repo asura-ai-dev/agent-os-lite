@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent OS Lite</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2314181F'/%3E%3Cpath d='M4 5h3v3H4zM9 8h3v3H9z' fill='%23A3E635'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-pane="center">
+
+  <!-- 線画アイコンの一覧。使う側は <use href="#i-名前"> で呼ぶ -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-skill" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 4v4M9 13v2M15 13v2M9.5 4h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 0 0-12 0C6 15 3.5 17 3.5 17h17S18 15 18 8.5M10.2 20.5a2.1 2.1 0 0 0 3.6 0"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M9 3.3a6 6 0 0 1 9 5.2c0 2 .2 3.5.6 4.7M16.5 17h-13S6 15 6 8.5c0-.6.1-1.2.3-1.8M10.2 20.5a2.1 2.1 0 0 0 3.6 0M3.5 3.5l17 17"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2.5 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14 6.5l3 3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l2-5.6A8.4 8.4 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="4.5"/><path d="M11.2 12.8 20 4M16 8l3 3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11.5V16M12 8v.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/></symbol>
+    <symbol id="i-push" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-12 2-12 7"/></symbol>
+    <symbol id="i-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8M18 16V9a3 3 0 0 0-3-3h-3M14 3.5 11.5 6 14 8.5"/></symbol>
+    <symbol id="i-diff" viewBox="0 0 24 24"><path d="M12 4v9M7.5 8.5h9M7.5 18.5h9"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  </svg>
+
+  <!-- 上部バー -->
+  <header class="topbar">
+    <h1 class="logo">
+      <svg class="logo-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8"/><path d="M9.5 9.5h4.5a4.5 4.5 0 0 1 4.5 4.5v4.5"/><circle cx="9.5" cy="9.5" r="2.6"/><circle cx="18.5" cy="18.5" r="2.6"/></svg>
+      <span>Agent OS Lite</span>
+    </h1>
+    <div class="top-tabs" role="tablist" aria-label="中央の画面" id="center-tabs">
+      <button role="tab" id="tab-skills" aria-controls="view-skills" data-tab="skills"><svg class="icon" aria-hidden="true"><use href="#i-skill"/></svg><span>スキル</span></button>
+      <button role="tab" id="tab-memory" aria-controls="view-memory" data-tab="memory"><svg class="icon" aria-hidden="true"><use href="#i-memory"/></svg><span>記憶</span></button>
+      <button role="tab" id="tab-agents" aria-controls="view-agents" data-tab="agents"><svg class="icon" aria-hidden="true"><use href="#i-agent"/></svg><span>エージェント</span></button>
+      <button role="tab" id="tab-automations" aria-controls="view-automations" data-tab="automations"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>自動</span></button>
+    </div>
+    <div class="top-right">
+      <div class="counts" aria-label="全体の状態">
+        <span class="count zero" data-status="running" title="稼働中 0"><span class="sr">稼働中</span><b id="count-running">0</b></span>
+        <span class="count zero" data-status="waiting" title="確認待ち 0"><span class="sr">確認待ち</span><b id="count-waiting">0</b></span>
+        <span class="count zero" data-status="error" title="エラー 0"><span class="sr">エラー</span><b id="count-error">0</b></span>
+      </div>
+      <button class="icon-button notify" type="button" id="notify" role="switch" aria-checked="false" aria-label="完了通知" title="完了通知 OFF"><svg class="icon" aria-hidden="true"><use href="#i-bell-off"/></svg></button>
+    </div>
+  </header>
+
+  <!-- 左: プロジェクトとセッション -->
+  <aside class="left" aria-label="プロジェクトとセッション">
+    <div class="pane-head">
+      <h2>プロジェクト</h2>
+      <button class="icon-button" type="button" id="add-project" title="プロジェクトを追加" aria-label="プロジェクトを追加"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+    <nav class="tree" id="tree" aria-label="セッションの一覧"></nav>
+  </aside>
+
+  <!-- 中央 -->
+  <main class="center">
+    <section class="view" role="tabpanel" id="view-skills" aria-labelledby="tab-skills">
+      <div class="view-head">
+        <h2 id="skills-title">スキル</h2>
+        <span class="hint source" id="skills-source"></span>
+      </div>
+      <p class="form-note skills-notice" id="skills-notice" role="status" hidden></p>
+      <div class="skills" id="skills-list"></div>
+      <section class="skill-detail" id="skill-detail" aria-label="スキルの全文" hidden></section>
+    </section>
+
+    <section class="view" role="tabpanel" id="view-memory" aria-labelledby="tab-memory" hidden>
+      <div class="view-head">
+        <h2>記憶</h2>
+        <ul class="legend">
+          <li><i class="line"></i>起動時</li>
+          <li><i class="line accent"></i>参照中</li>
+          <li><i class="line dashed"></i>未読</li>
+        </ul>
+      </div>
+      <div class="canvas" id="memory-canvas"></div>
+      <div class="inspector" id="memory-inspector"></div>
+    </section>
+
+    <section class="view scroll" role="tabpanel" id="view-agents" aria-labelledby="tab-agents" hidden>
+      <div class="section">
+        <h2>セッション</h2>
+        <div class="table-wrap" id="session-table"></div>
+      </div>
+      <div class="section">
+        <h2>プロバイダー</h2>
+        <div id="provider-table"></div>
+      </div>
+      <div class="section">
+        <h2>週間 <span class="pill" id="limit-note" role="note">目安</span></h2>
+        <div class="table-wrap" id="limit-table"></div>
+      </div>
+    </section>
+
+    <section class="view scroll" role="tabpanel" id="view-automations" aria-labelledby="tab-automations" hidden>
+      <form class="section automation-form" id="automation-form">
+        <h2><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>定期実行</h2>
+        <div class="field">
+          <label for="schedule">いつ</label>
+          <input id="schedule" name="scheduleText" required maxlength="100" autocomplete="off" placeholder="毎朝8時" aria-describedby="schedule-preview">
+          <p class="schedule-preview" id="schedule-preview" role="status"></p>
+          <div class="chips" id="schedule-examples"></div>
+        </div>
+        <div class="field">
+          <label for="automation-prompt">なにを</label>
+          <textarea id="automation-prompt" name="prompt" rows="3" required maxlength="20000" placeholder="昨日の変更をまとめて、今日やることを3つ提案して"></textarea>
+        </div>
+        <div class="automation-options">
+          <label>プロジェクト <select id="automation-project" name="projectId"></select></label>
+          <label>モード <select id="automation-permission-mode" name="permissionMode"></select></label>
+          <label>モデル <select id="automation-model" name="model"></select></label>
+          <label>エフォート <select id="automation-effort" name="effort"></select></label>
+        </div>
+        <details>
+          <summary title="くわしい設定"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>くわしく</span></summary>
+          <div class="automation-options">
+            <label>名前（任意） <input name="title" maxlength="80" autocomplete="off"></label>
+            <label>AI <select id="automation-provider" name="provider"></select></label>
+          </div>
+        </details>
+        <p class="form-note" id="automation-note" role="status" hidden></p>
+        <div class="automation-submit">
+          <span class="hint with-icon" title="このアプリを起動しているあいだだけ動きます"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>アプリ起動中のみ</span>
+          <button class="button primary" type="submit" title="定期実行を追加"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>追加</button>
+        </div>
+      </form>
+      <div class="section">
+        <h2>登録済み</h2>
+        <div id="automation-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右 -->
+  <aside class="right" aria-label="会話と詳細">
+    <div class="side-tabs" role="tablist" aria-label="右の画面" id="side-tabs">
+      <button role="tab" id="tab-chat" aria-controls="side-chat" data-tab="chat" title="メイン" aria-label="メイン"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>メイン</span></button>
+      <button role="tab" id="tab-outputs" aria-controls="side-outputs" data-tab="outputs" title="成果物" aria-label="成果物"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>成果物</span></button>
+      <button role="tab" id="tab-github" aria-controls="side-github" data-tab="github" title="GitHub" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></button>
+      <button role="tab" id="tab-logs" aria-controls="side-logs" data-tab="logs" title="ログ" aria-label="ログ"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>ログ</span></button>
+      <button role="tab" id="tab-docs" aria-controls="side-docs" data-tab="docs" title="設定" aria-label="設定"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>設定</span></button>
+    </div>
+
+    <section class="side" role="tabpanel" id="side-chat" aria-labelledby="tab-chat">
+      <div class="target" id="chat-bar" hidden>
+        <button class="icon-button" type="button" id="back-to-main" title="メインへ戻る" aria-label="メインへ戻る" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <span class="target-name" id="chat-name" hidden></span>
+        <button class="icon-button" type="button" id="reset-session" title="会話をリセット" aria-label="会話をリセット" hidden><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="review" id="review" hidden></div>
+      <form class="composer" id="composer">
+        <p class="form-note" id="composer-note" role="status" hidden></p>
+        <p class="run-summary" id="run-summary"></p>
+        <div class="composer-card">
+          <div class="run-settings" id="run-settings">
+            <button class="icon-button" type="button" id="run-settings-toggle" aria-expanded="false" aria-controls="run-settings-card" aria-label="AIの設定"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <div class="run-settings-card" id="run-settings-card" role="group" aria-label="AIの設定">
+              <label>AI <select id="provider"></select></label>
+              <label>モード <select id="permission-mode"></select></label>
+              <label>モデル <select id="model"></select></label>
+              <label>エフォート <select id="effort"></select></label>
+            </div>
+          </div>
+          <textarea id="message" rows="1" aria-label="依頼" placeholder="仕事を依頼する"></textarea>
+          <button class="icon-button danger" type="button" id="stop" title="停止" aria-label="停止" hidden><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg></button>
+          <button class="icon-button primary" type="submit" id="send" title="送信" aria-label="送信"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <section class="side scroll" role="tabpanel" id="side-outputs" aria-labelledby="tab-outputs" hidden></section>
+    <section class="side scroll" role="tabpanel" id="side-github" aria-labelledby="tab-github" hidden></section>
+    <section class="side" role="tabpanel" id="side-logs" aria-labelledby="tab-logs" hidden>
+      <div class="target">
+        <label for="log-filter" title="表示するセッション"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span class="sr">表示</span></label>
+        <select id="log-filter"></select>
+      </div>
+      <div class="logs" id="logs"></div>
+    </section>
+    <section class="side" role="tabpanel" id="side-docs" aria-labelledby="tab-docs" hidden>
+      <div class="target">
+        <label for="doc-select" title="ファイル"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span class="sr">ファイル</span></label>
+        <select id="doc-select"></select>
+      </div>
+      <article class="doc markdown" id="doc-body"></article>
+    </section>
+  </aside>
+
+  <!-- 狭い画面だけで使う切替 -->
+  <nav class="pane-switch" aria-label="表示する場所">
+    <button type="button" data-pane="left"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>一覧</span></button>
+    <button type="button" data-pane="center"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>中央</span></button>
+    <button type="button" data-pane="right"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>会話</span></button>
+  </nav>
+
+  <!-- プロジェクトの追加 -->
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form">
+      <h2 id="project-dialog-title">プロジェクトを追加</h2>
+      <label>名前 <input name="name" required maxlength="80" autocomplete="off"></label>
+      <label>フォルダの場所 <input name="path" required placeholder="~/projects/my-app" autocomplete="off" spellcheck="false"></label>
+      <label>キーワード（任意・「、」で区切る） <input name="keywords" autocomplete="off"></label>
+      <label>説明（任意） <input name="description" maxlength="300" autocomplete="off"></label>
+      <p class="hint with-icon" title="projects.local.json に保存します。GitHub には上がりません"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>このPCにだけ保存</p>
+      <p class="form-note error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button" type="button" data-close>やめる</button>
+        <button class="button primary" type="submit">追加する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- セッションの追加 -->
+  <dialog id="session-dialog" aria-labelledby="session-dialog-title">
+    <form id="session-form">
+      <h2 id="session-dialog-title">セッションを始める</h2>
+      <label>名前（任意） <input name="title" maxlength="80" autocomplete="off"></label>
+      <p class="form-note error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button" type="button" data-close>やめる</button>
+        <button class="button primary" type="submit">始める</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- スキルの編集 -->
+  <dialog id="skill-dialog" class="wide" aria-labelledby="skill-dialog-title">
+    <form id="skill-form">
+      <div>
+        <h2 id="skill-dialog-title">スキルを編集</h2>
+        <code class="skill-path" id="skill-dialog-path"></code>
+      </div>
+      <textarea class="skill-editor" id="skill-content" aria-labelledby="skill-dialog-title skill-dialog-path" required spellcheck="false" autocomplete="off"></textarea>
+      <p class="form-note error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button" type="button" data-close>やめる</button>
+        <button class="button primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 実行前の確認 -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form>
+      <h2 id="confirm-title"></h2>
+      <div class="confirm-body" id="confirm-body"></div>
+      <p class="form-note error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button" type="button" data-close>やめる</button>
+        <button class="button primary" type="submit" id="confirm-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>
